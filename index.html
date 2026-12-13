@@ -423,10 +423,10 @@
   <div class="card">
     <h2>Dress code</h2>
     <p class="lead">Formal attire</p>
-    <img class="dress-img" src="Images/dress-code.jpg" alt="Watercolour illustration of formal attire: a long gown and a dark suit with tie">
+    <img class="dress-img" id="dress-img" src="Images/dress-code.jpg" alt="Watercolour illustration of formal attire: a long gown and a dark suit with tie">
     <div class="dress-cols">
       <div><b>Ladies</b>Floor-length or midi gowns and elegant formal dresses.</div>
-      <div><b>Gentlemen</b>Suit and tie, or a tuxedo.</div>
+      <div><b>Gentlemen</b>Semi formal, no jeans. Tie and suit jacket are optional.</div>
     </div>
   </div>
 
@@ -457,7 +457,7 @@
 
   <div class="card">
     <h2>A note on children</h2>
-    <p>Regretfully, no kids. Due to venue capacity we can only accommodate guests named on the invitation. Thank you for your understanding.</p>
+    <p>Regretfully, no children. Due to venue capacity we can only accommodate guests named on the invitation. Thank you for your understanding.</p>
   </div>
 
   <div class="card">
@@ -469,6 +469,13 @@
     </div>
     <p class="more-details">Formal invitation to follow</p>
     <p class="more-details-sub">Keep an eye on this link for updates and further details</p>
+  </div>
+
+  <div class="card">
+    <h2>Gifts</h2>
+    <p>Your presence at our wedding is the greatest gift of all. However, if you wish to honour us with a gift, a monetary contribution towards our home together would be sincerely appreciated.</p>
+    <p class="lead" style="margin-top:16px">Banking details</p>
+    <p style="margin-top:4px">Bank: Capitec Bank Limited<br>Account number: 2593340351<br>Account type: Savings<br>Branch code: 470010<br>Reference: Your name</p>
   </div>
 
   <div class="card rsvp-card" id="rsvp">
@@ -501,10 +508,6 @@
     </div>
     <div id="admin-dashboard" class="hidden">
       <h3>Guest responses</h3>
-      <div class="toggle-row">
-        <span>RSVP is open</span>
-        <input type="checkbox" id="rsvp-open-toggle">
-      </div>
       <div class="tally" id="admin-tally"></div>
       <div id="admin-guest-list"></div>
     </div>
@@ -516,6 +519,7 @@
 // Paste the Web App URL you get from Google Apps Script (Deploy > New deployment) here:
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw556dNeL82IM4MUGAHQ9IaB5DF6UmTJPYxyLNQrYohlcQ-vdOsCR_M8gaY9Tbo90Eg/exec";
 
+const RSVP_DEADLINE = new Date("2027-01-14T00:00:00+02:00"); // closes end of 13 Jan 2027 (SAST)
 const WEDDING_DATE = new Date("2027-04-10T16:00:00");
 
 async function apiGet(action, params){
@@ -572,13 +576,12 @@ setInterval(updateCountdown, 60000);
 let currentName = null;
 let rsvpOpen = false;
 
-async function renderRsvpState(){
-  const cfg = await getConfig();
-  rsvpOpen = cfg.rsvpOpen;
+function renderRsvpState(){
+  rsvpOpen = new Date() < RSVP_DEADLINE;
   const helper = document.getElementById("rsvp-helper");
   helper.textContent = rsvpOpen
     ? "Enter your name and surname to begin."
-    : "RSVPs are not open just yet. Please check back soon.";
+    : "RSVPs are now closed. If you still need to reach us, please contact Reece or Jessie-Leigh directly.";
   document.getElementById("rsvp-form").classList.toggle("hidden", !rsvpOpen);
 }
 renderRsvpState();
@@ -689,6 +692,15 @@ async function submit(status, allergies, song){
   }
 }
 
+// Dress code image: try other file types in case the file was saved differently
+(function(){
+  const img = document.getElementById("dress-img");
+  const tries = ["Images/dress-code.jpeg","Images/dress-code.png","Images/dress-code.webp","Images/dress-code.JPG","Images/dress-code.PNG","Images/dress-code.jpg.jpg","Images/dress-code.jpg.png"];
+  let i = 0;
+  img.onerror = () => { if(i < tries.length){ img.src = tries[i++]; } else { img.onerror = null; img.style.display = "none"; } };
+  if(img.complete && img.naturalWidth === 0){ img.onerror(); }
+})();
+
 // Admin panel
 document.getElementById("admin-toggle").addEventListener("click", () => {
   document.getElementById("admin-panel").classList.toggle("hidden");
@@ -708,14 +720,6 @@ document.getElementById("admin-login-btn").addEventListener("click", async () =>
 });
 
 async function loadAdminDashboard(pass, data){
-  const cfg = await getConfig();
-  const toggle = document.getElementById("rsvp-open-toggle");
-  toggle.checked = !!cfg.rsvpOpen;
-  toggle.onchange = async () => {
-    await apiPost({ action: "toggleRsvp", open: toggle.checked, pass });
-    renderRsvpState();
-  };
-
   const guests = (data && data.guests) || [];
   const yes = guests.filter(g => g.status === "yes").length;
   const no = guests.filter(g => g.status === "no").length;
