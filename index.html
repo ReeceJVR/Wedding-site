@@ -370,6 +370,12 @@
   .btn-skip{ background:rgba(255,255,255,0.15); color:var(--on-bg); border:1px solid rgba(255,255,255,0.5); flex:1; }
   .step-q{ font-family:'Fraunces', serif; font-size:19px; color:var(--on-bg); margin:0 0 6px; }
   .note{ font-size:13px; color:var(--ink); margin:0 0 12px; line-height:1.5; }
+  .guest-card{ background:rgba(255,255,255,0.18); border-radius:4px; padding:16px; margin-bottom:14px; }
+  .guest-card h3{ font-family:'Fraunces', serif; font-weight:500; font-size:18px; margin:0 0 10px; color:var(--on-bg); }
+  .choice button{ background:rgba(255,255,255,0.15); color:var(--on-bg); border:1px solid rgba(255,255,255,0.5); flex:1; }
+  .choice button.on{ background:#171717; color:#fff; border-color:#fff; }
+  .guest-card label{ display:block; font-size:14px; color:var(--on-bg); margin:12px 0 6px; }
+  .guest-card input[type=text], .guest-card textarea{ margin-bottom:0; }
   .linkbtn{ background:none; border:none; padding:0; color:var(--on-bg); text-decoration:underline; font-size:13px; margin-top:12px; cursor:pointer; }
   .guest-row{ flex-direction:column; gap:2px; }
   .guest-row small{ color:#555; font-size:12px; }
@@ -422,12 +428,13 @@
 
   <div class="card">
     <h2>Dress code</h2>
-    <p class="lead">Formal attire</p>
-    <img class="dress-img" id="dress-img" src="Images/dress-code.jpg" alt="Watercolour illustration of formal attire: a long gown and a dark suit with tie">
+    <p class="lead">Formal / semi formal</p>
     <div class="dress-cols">
       <div><b>Ladies</b>Floor-length or midi gowns and elegant formal dresses.</div>
       <div><b>Gentlemen</b>Semi formal, no jeans. Tie and suit jacket are optional.</div>
     </div>
+    <img class="dress-img" id="dress-img" src="Images/dress-code.jpg" alt="Watercolour illustration of formal attire: a long gown and a dark suit with tie">
+    <p class="note" style="margin-top:10px">The picture is for inspiration only. Colours and style are up to you.</p>
   </div>
 
   <div class="card">
@@ -473,7 +480,9 @@
     <p class="helper" id="rsvp-helper">Enter your name and surname to begin.</p>
 
     <div id="rsvp-form">
-      <input type="text" id="guest-name" placeholder="Name and surname" autocomplete="name">
+      <p class="note">Enter the name and surname of everyone you are RSVPing for. Filling in for your family? Tap "Add another guest" for each person.</p>
+      <div id="name-fields"><input type="text" class="name-input" placeholder="Name and surname" autocomplete="name"></div>
+      <button class="linkbtn" id="add-name" style="margin:0 0 16px">+ Add another guest</button>
       <button class="btn-primary" id="checkin-btn">Continue</button>
     </div>
 
@@ -599,94 +608,109 @@ function showError(msg){
   el.innerHTML = `<div class="status-msg no">${esc(msg)}</div>`;
 }
 
-document.getElementById("checkin-btn").addEventListener("click", async () => {
-  const nameInput = document.getElementById("guest-name");
-  const name = nameInput.value.trim().replace(/\s+/g, " ");
-  if(name.split(" ").length < 2){
-    showError("Please enter both your name and surname.");
-    nameInput.focus();
-    return;
-  }
-  const btn = document.getElementById("checkin-btn");
-  btn.disabled = true;
-  try{
-    const result = await checkinGuest(name);
-    if(result.error){ throw new Error(result.error); }
-    currentName = name;
-    askAttending(result.status || "pending");
-  }catch(e){
-    showError("Sorry, something went wrong. Please try again in a moment.");
-  }finally{
-    btn.disabled = false;
-  }
+function restart(){
+  document.getElementById("rsvp-result").classList.add("hidden");
+  document.getElementById("rsvp-helper").classList.remove("hidden");
+  document.getElementById("rsvp-form").classList.remove("hidden");
+}
+
+document.getElementById("add-name").addEventListener("click", () => {
+  const wrap = document.getElementById("name-fields");
+  if(wrap.children.length >= 10){ return; }
+  const inp = document.createElement("input");
+  inp.type = "text"; inp.className = "name-input"; inp.placeholder = "Name and surname";
+  wrap.appendChild(inp); inp.focus();
 });
 
-function askAttending(existingStatus){
-  const first = esc(currentName.split(" ")[0]);
-  const prev = existingStatus === "yes" ? "You've already told us you're coming. " :
-               existingStatus === "no" ? "You've already told us you can't make it. " : "";
+document.getElementById("checkin-btn").addEventListener("click", () => {
+  const names = [...document.querySelectorAll(".name-input")]
+    .map(i => i.value.trim().replace(/\s+/g, " ")).filter(Boolean);
+  if(names.length === 0){ showError("Please enter at least one name."); return; }
+  const bad = names.find(n => n.split(" ").length < 2);
+  if(bad){ showError("Please enter both name and surname for " + bad + "."); return; }
+  const lower = names.map(n => n.toLowerCase());
+  if(new Set(lower).size !== lower.length){ showError("The same name was entered twice."); return; }
+  askDetails(names);
+});
+
+function askDetails(names){
+  const cards = names.map((n, i) => `
+    <div class="guest-card" data-i="${i}">
+      <h3>${esc(n)}</h3>
+      <div class="btn-row choice" style="margin-top:0">
+        <button type="button" data-v="yes">Yes, I'll be there</button>
+        <button type="button" data-v="no">Sorry, can't make it</button>
+      </div>
+      <div class="more hidden">
+        <label>Any allergies or dietary requirements? Leave blank if none.</label>
+        <textarea maxlength="300" class="allergies" placeholder="e.g. nut allergy, vegetarian, gluten free"></textarea>
+        <label>What song will get you on the dance floor? <i>(Optional. You don't have to add one, just leave it blank or click Skip.)</i></label>
+        <input type="text" maxlength="150" class="song" placeholder="Song and artist">
+        <button type="button" class="linkbtn skip">Skip</button>
+      </div>
+    </div>`).join("");
   const el = showResult(`
-    <p class="step-q">Hi ${first}, will you be joining us?</p>
-    <p class="note">${prev}You can change your answer here any time before the deadline.</p>
+    <p class="step-q">Who's coming?</p>
+    <p class="note">Choose Yes or No for each person.</p>
+    ${cards}
+    <div id="submit-error"></div>
     <div class="btn-row">
-      <button class="btn-yes" id="say-yes">Yes, I'll be there</button>
-      <button class="btn-no" id="say-no">Sorry, can't make it</button>
+      <button class="btn-skip" id="back-btn" type="button">Back</button>
+      <button class="btn-yes" id="send-btn" type="button">Submit RSVP</button>
     </div>`);
-  el.querySelector("#say-yes").addEventListener("click", askAllergies);
-  el.querySelector("#say-no").addEventListener("click", async () => {
-    await submit("no", "", "");
+  el.querySelectorAll(".guest-card").forEach(card => {
+    card.querySelectorAll(".choice button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        card.dataset.v = btn.dataset.v;
+        card.querySelectorAll(".choice button").forEach(x => x.classList.toggle("on", x === btn));
+        card.querySelector(".more").classList.toggle("hidden", btn.dataset.v !== "yes");
+      });
+    });
+    card.querySelector(".skip").addEventListener("click", () => {
+      card.querySelector(".song").value = "";
+      card.querySelector(".skip").textContent = "Skipped";
+    });
   });
+  el.querySelector("#back-btn").addEventListener("click", restart);
+  el.querySelector("#send-btn").addEventListener("click", () => sendAll(names, el));
 }
 
-function askAllergies(){
-  const el = showResult(`
-    <p class="step-q">Any allergies or dietary requirements?</p>
-    <p class="note">Let us know so the caterers can look after you. If none, just tap "None".</p>
-    <textarea id="allergies" maxlength="300" placeholder="e.g. nut allergy, vegetarian, gluten free"></textarea>
-    <div class="btn-row">
-      <button class="btn-skip" id="no-allergies">None</button>
-      <button class="btn-yes" id="next-allergies">Next</button>
-    </div>`);
-  el.querySelector("#no-allergies").addEventListener("click", () => askSong("None"));
-  el.querySelector("#next-allergies").addEventListener("click", () => {
-    const v = el.querySelector("#allergies").value.trim();
-    askSong(v || "None");
-  });
-}
-
-function askSong(allergies){
-  const el = showResult(`
-    <p class="step-q">What song will get you on the dance floor?</p>
-    <p class="note">This is optional. You don't have to add one. Just click <b>Skip</b>.</p>
-    <input type="text" id="song" maxlength="150" placeholder="Song and artist">
-    <div class="btn-row">
-      <button class="btn-skip" id="skip-song">Skip</button>
-      <button class="btn-yes" id="send-song">Submit RSVP</button>
-    </div>`);
-  el.querySelector("#skip-song").addEventListener("click", () => submit("yes", allergies, ""));
-  el.querySelector("#send-song").addEventListener("click", () => {
-    submit("yes", allergies, el.querySelector("#song").value.trim());
-  });
-}
-
-async function submit(status, allergies, song){
-  const first = esc(currentName.split(" ")[0]);
-  showResult(`<div class="status-msg">Sending…</div>`);
+async function sendAll(names, el){
+  const cards = [...el.querySelectorAll(".guest-card")];
+  const errBox = el.querySelector("#submit-error");
+  if(cards.some(c => !c.dataset.v)){
+    errBox.innerHTML = `<div class="status-msg no" style="margin-bottom:12px">Please choose Yes or No for everyone.</div>`;
+    return;
+  }
+  const people = cards.map((c, i) => ({
+    name: names[i],
+    status: c.dataset.v,
+    allergies: c.dataset.v === "yes" ? (c.querySelector(".allergies").value.trim() || "None") : "",
+    song: c.dataset.v === "yes" ? c.querySelector(".song").value.trim() : ""
+  }));
+  const sendBtn = el.querySelector("#send-btn");
+  sendBtn.disabled = true; sendBtn.textContent = "Sending…";
+  errBox.innerHTML = "";
   try{
-    const res = await respondGuest(currentName, status, allergies, song);
-    if(!res.success){ throw new Error("failed"); }
-    if(status === "yes"){
-      showResult(`<div class="status-msg">You're confirmed, ${first}. We can't wait to see you there!<br>Guests arrive from 3:15 PM for a 4:00 PM ceremony.</div>
-        <button class="linkbtn" id="change">Change my answer</button>`);
-    }else{
-      showResult(`<div class="status-msg no">Thanks for letting us know, ${first}. You'll be missed.</div>
-        <button class="linkbtn" id="change">Change my answer</button>`);
-    }
-    document.getElementById("change").addEventListener("click", () => askAttending(status));
+    const results = await Promise.all(people.map(async p => {
+      const c = await checkinGuest(p.name);
+      if(c.error){ throw new Error(c.error); }
+      const r = await respondGuest(p.name, p.status, p.allergies, p.song);
+      if(!r.success){ throw new Error("failed"); }
+    }));
+    const yes = people.filter(p => p.status === "yes").map(p => esc(p.name.split(" ")[0]));
+    const no = people.filter(p => p.status === "no").map(p => esc(p.name.split(" ")[0]));
+    let msg = "";
+    if(yes.length){ msg += `Thank you! ${yes.join(", ")} ${yes.length > 1 ? "are" : "is"} confirmed. We can't wait to see you there!<br>Guests arrive from 3:15 PM for a 4:00 PM ceremony.`; }
+    if(no.length){ msg += (msg ? "<br><br>" : "") + `${no.join(", ")} will be missed.`; }
+    showResult(`<div class="status-msg">${msg}</div><button class="linkbtn" id="change">Change or add another RSVP</button>`);
+    document.getElementById("change").addEventListener("click", () => {
+      document.querySelectorAll(".name-input").forEach((i, k) => { if(k > 0){ i.remove(); } else { i.value = ""; } });
+      restart();
+    });
   }catch(e){
-    showResult(`<div class="status-msg no">Sorry, we couldn't save that. Please try again.</div>
-      <button class="linkbtn" id="retry">Try again</button>`);
-    document.getElementById("retry").addEventListener("click", () => askAttending("pending"));
+    sendBtn.disabled = false; sendBtn.textContent = "Submit RSVP";
+    errBox.innerHTML = `<div class="status-msg no" style="margin-bottom:12px">Sorry, we couldn't save that. Please try again. If it keeps failing, contact Reece or Jessie-Leigh.</div>`;
   }
 }
 
