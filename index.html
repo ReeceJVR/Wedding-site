@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Reece & Jessie-Leigh — 10 April 2027</title>
-<meta name="description" content="Save the date for Reece and Jessie-Leigh's wedding — 10 April 2027 at Venue Nouveau, Zwavelpoort St, Pretoria.">
+<meta name="description" content="Reece and Jessie-Leigh's wedding — 10 April 2027 at Venue Nouveau, Zwavelpoort St, Pretoria. Details and RSVP.">
 <meta property="og:title" content="Reece & Jessie-Leigh are getting married">
-<meta property="og:description" content="Save the date — 10 April 2027 at Venue Nouveau, Zwavelpoort St, Pretoria.">
+<meta property="og:description" content="10 April 2027 at Venue Nouveau, Pretoria. RSVP by 13 January 2027.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -337,6 +337,42 @@
   .fade-in{ animation: fadeIn 0.6s ease both; }
   @keyframes fadeIn{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
   @media (prefers-reduced-motion: reduce){ .fade-in{ animation:none; } }
+
+  .btn-link{
+    display:inline-block;
+    margin-top:14px;
+    padding:11px 18px;
+    background:#171717;
+    color:#fff;
+    text-decoration:none;
+    border-radius:3px;
+    font-size:15px;
+    font-weight:500;
+  }
+  .btn-link.ghost{ background:rgba(255,255,255,0.15); color:var(--on-bg); border:1px solid rgba(255,255,255,0.5); margin-right:8px; }
+  .card p{ font-size:15px; line-height:1.6; margin:8px 0 0; color:var(--ink); }
+  .card p.lead{ color:var(--on-bg); font-weight:500; margin-top:0; }
+  .card ul{ margin:8px 0 0; padding-left:20px; font-size:15px; line-height:1.65; color:var(--ink); }
+  .times{ display:flex; gap:28px; margin-top:6px; }
+  .times .t{ font-family:'Fraunces', serif; font-size:28px; color:var(--on-bg); font-weight:500; }
+  .times .l{ font-size:13px; color:var(--ink); margin-top:2px; }
+  .dress-img{ width:100%; display:block; border-radius:4px; margin-top:14px; }
+  .dress-cols{ display:flex; gap:16px; margin-top:12px; }
+  .dress-cols > div{ flex:1; font-size:14px; line-height:1.55; color:var(--ink); }
+  .dress-cols b{ display:block; font-family:'Fraunces', serif; font-weight:500; font-size:16px; color:var(--on-bg); margin-bottom:2px; }
+  .deadline{ background:rgba(255,255,255,0.2); color:var(--on-bg); padding:14px 16px; border-radius:3px; font-size:15px; line-height:1.55; margin-bottom:16px; }
+  textarea{
+    width:100%; padding:12px 14px; font-family:'Jost', sans-serif; font-size:15px;
+    border:1px solid var(--line); border-radius:3px; background:#fff; color:var(--ink);
+    margin-bottom:12px; min-height:84px; resize:vertical;
+  }
+  textarea:focus{ outline:2px solid var(--gold); outline-offset:1px; }
+  .btn-skip{ background:rgba(255,255,255,0.15); color:var(--on-bg); border:1px solid rgba(255,255,255,0.5); flex:1; }
+  .step-q{ font-family:'Fraunces', serif; font-size:19px; color:var(--on-bg); margin:0 0 6px; }
+  .note{ font-size:13px; color:var(--ink); margin:0 0 12px; line-height:1.5; }
+  .linkbtn{ background:none; border:none; padding:0; color:var(--on-bg); text-decoration:underline; font-size:13px; margin-top:12px; cursor:pointer; }
+  .guest-row{ flex-direction:column; gap:2px; }
+  .guest-row small{ color:#555; font-size:12px; }
   .hidden{ display:none; }
 </style>
 </head>
@@ -372,6 +408,56 @@
     <h2>Where</h2>
     <div class="venue-name">Venue Nouveau</div>
     <div class="venue-loc">Zwavelpoort St, Pretoria</div>
+    <a class="btn-link" href="https://www.google.com/maps/place/Venue+Nouveau/@-25.8097305,28.3653049,17z/data=!3m1!4b1!4m6!3m5!1s0x1e955a6b692878e5:0x567f017457462797!8m2!3d-25.8097305!4d28.3678798!16s%2Fg%2F11bvvz__kq" target="_blank" rel="noopener">Open in Google Maps</a>
+  </div>
+
+  <div class="card">
+    <h2>The day</h2>
+    <div class="times">
+      <div><div class="t">3:15 PM</div><div class="l">Guests arrive</div></div>
+      <div><div class="t">4:00 PM</div><div class="l">Ceremony begins</div></div>
+    </div>
+    <p>Saturday 10 April 2027. Please be seated before 4:00 PM so we can start on time.</p>
+  </div>
+
+  <div class="card">
+    <h2>Dress code</h2>
+    <p class="lead">Formal attire</p>
+    <img class="dress-img" src="Images/dress-code.jpg" alt="Watercolour illustration of formal attire: a long gown and a dark suit with tie">
+    <div class="dress-cols">
+      <div><b>Ladies</b>Floor-length or midi gowns and elegant formal dresses.</div>
+      <div><b>Gentlemen</b>Suit and tie, or a tuxedo.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Getting there</h2>
+    <p><b>Uber:</b> Uber is available in the area and does come to the venue, so you can enjoy the evening without worrying about the drive home.</p>
+    <p><b>Parking:</b> Parking at the venue is limited. Please car-pool where you can, or use Uber.</p>
+  </div>
+
+  <div class="card">
+    <h2>Where to stay</h2>
+    <p class="lead">Accommodation at the venue</p>
+    <p>Kamma Frans offers accommodation at the venue. Please book directly with Nadia and mention that you are a guest at the JVR wedding.</p>
+    <p>Direct contact: <b>Nadia</b> – info@kammafrans.co.za / 082 786 3395</p>
+    <p style="margin-top:14px">
+      <a class="btn-link ghost" href="https://kammafrans.co.za/index.php/rates" target="_blank" rel="noopener">View rates</a>
+      <a class="btn-link" href="mailto:info@kammafrans.co.za?subject=Booking%20for%20the%20JVR%20wedding%2C%2010%20April%202027">Email Nadia</a>
+      <a class="btn-link ghost" style="margin-top:10px" href="tel:+27827863395">Call 082 786 3395</a>
+    </p>
+    <p class="lead" style="margin-top:26px">Other accommodation nearby</p>
+    <p>If the venue accommodation is full, these options are close by:</p>
+    <p style="margin-top:12px">
+      <a class="btn-link ghost" href="https://www.villaamor.co.za/" target="_blank" rel="noopener">Villa Amor</a>
+      <a class="btn-link ghost" href="https://sherewoodlodge.co.za/" target="_blank" rel="noopener">Sherewood Lodge</a>
+    </p>
+    <p>Accommodation is booked and paid for directly with the provider. Book early, as rooms are limited.</p>
+  </div>
+
+  <div class="card">
+    <h2>A note on children</h2>
+    <p>Regretfully, no kids. Due to venue capacity we can only accommodate guests named on the invitation. Thank you for your understanding.</p>
   </div>
 
   <div class="card">
@@ -382,17 +468,17 @@
       <div><div class="num" id="cd-mins">–</div><div class="unit">mins</div></div>
     </div>
     <p class="more-details">Formal invitation to follow</p>
-    <p class="more-details-sub">Keep an eye on this link for updates, RSVP and further details</p>
-    <p class="no-children">Regretfully no children</p>
+    <p class="more-details-sub">Keep an eye on this link for updates and further details</p>
   </div>
 
-  <div class="card rsvp-card hidden">
-    <h2 id="rsvp-heading">You're invited</h2>
-    <p class="helper" id="rsvp-helper">Pop your full name below so we know you've seen this. Full details and RSVP will open closer to the day.</p>
+  <div class="card rsvp-card" id="rsvp">
+    <h2 id="rsvp-heading">RSVP</h2>
+    <div class="deadline">Please RSVP by <b>13 January 2027</b> so we can finalise our plans. If we haven't heard from you by then, we will mark you as unable to attend.</div>
+    <p class="helper" id="rsvp-helper">Enter your name and surname to begin.</p>
 
     <div id="rsvp-form">
-      <input type="text" id="guest-name" placeholder="Full name and surname">
-      <button class="btn-primary" id="checkin-btn">Add my name to the list</button>
+      <input type="text" id="guest-name" placeholder="Name and surname" autocomplete="name">
+      <button class="btn-primary" id="checkin-btn">Continue</button>
     </div>
 
     <div id="rsvp-result" class="hidden"></div>
@@ -430,8 +516,7 @@
 // Paste the Web App URL you get from Google Apps Script (Deploy > New deployment) here:
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw556dNeL82IM4MUGAHQ9IaB5DF6UmTJPYxyLNQrYohlcQ-vdOsCR_M8gaY9Tbo90Eg/exec";
 
-const ADMIN_PASSPHRASE = "jvr2027";
-const WEDDING_DATE = new Date("2027-04-10T14:00:00");
+const WEDDING_DATE = new Date("2027-04-10T16:00:00");
 
 async function apiGet(action, params){
   const url = new URL(APPS_SCRIPT_URL);
@@ -458,20 +543,16 @@ async function getConfig(){
   }
 }
 
-async function getGuest(name){
-  try{
-    return await apiGet("guest", { name });
-  }catch(e){
-    return { name: null };
-  }
+function esc(t){
+  return String(t == null ? "" : t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
 async function checkinGuest(name){
   return apiPost({ action: "checkin", name });
 }
 
-async function respondGuest(name, status){
-  return apiPost({ action: "respond", name, status });
+async function respondGuest(name, status, allergies, song){
+  return apiPost({ action: "respond", name, status, allergies: allergies || "", song: song || "" });
 }
 
 function updateCountdown(){
@@ -489,62 +570,122 @@ updateCountdown();
 setInterval(updateCountdown, 60000);
 
 let currentName = null;
+let rsvpOpen = false;
 
 async function renderRsvpState(){
   const cfg = await getConfig();
-  const heading = document.getElementById("rsvp-heading");
+  rsvpOpen = cfg.rsvpOpen;
   const helper = document.getElementById("rsvp-helper");
-  if(cfg.rsvpOpen){
-    heading.textContent = "Will you be there?";
-    helper.textContent = "Let us know your name below, then tell us if you can make it.";
-  }else{
-    heading.textContent = "You're invited";
-    helper.textContent = "Pop your full name below so we know you've seen this. Full details and RSVP will open closer to the day.";
-  }
+  helper.textContent = rsvpOpen
+    ? "Enter your name and surname to begin."
+    : "RSVPs are not open just yet. Please check back soon.";
+  document.getElementById("rsvp-form").classList.toggle("hidden", !rsvpOpen);
 }
 renderRsvpState();
 
+function showResult(html){
+  document.getElementById("rsvp-form").classList.add("hidden");
+  document.getElementById("rsvp-helper").classList.add("hidden");
+  const el = document.getElementById("rsvp-result");
+  el.classList.remove("hidden");
+  el.innerHTML = html;
+  return el;
+}
+
+function showError(msg){
+  const el = document.getElementById("rsvp-result");
+  el.classList.remove("hidden");
+  el.innerHTML = `<div class="status-msg no">${esc(msg)}</div>`;
+}
+
 document.getElementById("checkin-btn").addEventListener("click", async () => {
   const nameInput = document.getElementById("guest-name");
-  const name = nameInput.value.trim();
-  if(!name){ nameInput.focus(); return; }
-  currentName = name;
-  const cfg = await getConfig();
-  const result = await checkinGuest(name);
-  const status = result.status || "pending";
-
-  document.getElementById("rsvp-form").classList.add("hidden");
-  const resultEl = document.getElementById("rsvp-result");
-  resultEl.classList.remove("hidden");
-  const firstName = name.split(" ")[0];
-
-  if(cfg.rsvpOpen && status === "pending"){
-    resultEl.innerHTML = `
-      <p class="helper">Hi ${firstName}, will you be joining us?</p>
-      <div class="btn-row">
-        <button class="btn-yes" id="say-yes">Yes, I'll be there</button>
-        <button class="btn-no" id="say-no">Sorry, can't make it</button>
-      </div>
-    `;
-    document.getElementById("say-yes").addEventListener("click", () => respond(name, "yes"));
-    document.getElementById("say-no").addEventListener("click", () => respond(name, "no"));
-  }else if(status === "yes"){
-    resultEl.innerHTML = `<div class="status-msg">You're confirmed, ${firstName} — we can't wait to see you there!</div>`;
-  }else if(status === "no"){
-    resultEl.innerHTML = `<div class="status-msg no">Thanks for letting us know, ${firstName}. You'll be missed.</div>`;
-  }else{
-    resultEl.innerHTML = `<div class="status-msg">You're on the list, ${firstName}! Full details and RSVP are coming soon — we'll send this same link again.</div>`;
+  const name = nameInput.value.trim().replace(/\s+/g, " ");
+  if(name.split(" ").length < 2){
+    showError("Please enter both your name and surname.");
+    nameInput.focus();
+    return;
+  }
+  const btn = document.getElementById("checkin-btn");
+  btn.disabled = true;
+  try{
+    const result = await checkinGuest(name);
+    if(result.error){ throw new Error(result.error); }
+    currentName = name;
+    askAttending(result.status || "pending");
+  }catch(e){
+    showError("Sorry, something went wrong. Please try again in a moment.");
+  }finally{
+    btn.disabled = false;
   }
 });
 
-async function respond(name, status){
-  await respondGuest(name, status);
-  const resultEl = document.getElementById("rsvp-result");
-  const firstName = name.split(" ")[0];
-  if(status === "yes"){
-    resultEl.innerHTML = `<div class="status-msg">You're confirmed, ${firstName} — we can't wait to see you there!</div>`;
-  }else{
-    resultEl.innerHTML = `<div class="status-msg no">Thanks for letting us know, ${firstName}. You'll be missed.</div>`;
+function askAttending(existingStatus){
+  const first = esc(currentName.split(" ")[0]);
+  const prev = existingStatus === "yes" ? "You've already told us you're coming. " :
+               existingStatus === "no" ? "You've already told us you can't make it. " : "";
+  const el = showResult(`
+    <p class="step-q">Hi ${first}, will you be joining us?</p>
+    <p class="note">${prev}You can change your answer here any time before the deadline.</p>
+    <div class="btn-row">
+      <button class="btn-yes" id="say-yes">Yes, I'll be there</button>
+      <button class="btn-no" id="say-no">Sorry, can't make it</button>
+    </div>`);
+  el.querySelector("#say-yes").addEventListener("click", askAllergies);
+  el.querySelector("#say-no").addEventListener("click", async () => {
+    await submit("no", "", "");
+  });
+}
+
+function askAllergies(){
+  const el = showResult(`
+    <p class="step-q">Any allergies or dietary requirements?</p>
+    <p class="note">Let us know so the caterers can look after you. If none, just tap "None".</p>
+    <textarea id="allergies" maxlength="300" placeholder="e.g. nut allergy, vegetarian, gluten free"></textarea>
+    <div class="btn-row">
+      <button class="btn-skip" id="no-allergies">None</button>
+      <button class="btn-yes" id="next-allergies">Next</button>
+    </div>`);
+  el.querySelector("#no-allergies").addEventListener("click", () => askSong("None"));
+  el.querySelector("#next-allergies").addEventListener("click", () => {
+    const v = el.querySelector("#allergies").value.trim();
+    askSong(v || "None");
+  });
+}
+
+function askSong(allergies){
+  const el = showResult(`
+    <p class="step-q">What song will get you on the dance floor?</p>
+    <p class="note">This is optional. You don't have to add one. Just click <b>Skip</b>.</p>
+    <input type="text" id="song" maxlength="150" placeholder="Song and artist">
+    <div class="btn-row">
+      <button class="btn-skip" id="skip-song">Skip</button>
+      <button class="btn-yes" id="send-song">Submit RSVP</button>
+    </div>`);
+  el.querySelector("#skip-song").addEventListener("click", () => submit("yes", allergies, ""));
+  el.querySelector("#send-song").addEventListener("click", () => {
+    submit("yes", allergies, el.querySelector("#song").value.trim());
+  });
+}
+
+async function submit(status, allergies, song){
+  const first = esc(currentName.split(" ")[0]);
+  showResult(`<div class="status-msg">Sending…</div>`);
+  try{
+    const res = await respondGuest(currentName, status, allergies, song);
+    if(!res.success){ throw new Error("failed"); }
+    if(status === "yes"){
+      showResult(`<div class="status-msg">You're confirmed, ${first}. We can't wait to see you there!<br>Guests arrive from 3:15 PM for a 4:00 PM ceremony.</div>
+        <button class="linkbtn" id="change">Change my answer</button>`);
+    }else{
+      showResult(`<div class="status-msg no">Thanks for letting us know, ${first}. You'll be missed.</div>
+        <button class="linkbtn" id="change">Change my answer</button>`);
+    }
+    document.getElementById("change").addEventListener("click", () => askAttending(status));
+  }catch(e){
+    showResult(`<div class="status-msg no">Sorry, we couldn't save that. Please try again.</div>
+      <button class="linkbtn" id="retry">Try again</button>`);
+    document.getElementById("retry").addEventListener("click", () => askAttending("pending"));
   }
 }
 
@@ -554,16 +695,19 @@ document.getElementById("admin-toggle").addEventListener("click", () => {
 });
 
 document.getElementById("admin-login-btn").addEventListener("click", async () => {
-  const key = document.getElementById("admin-key").value.trim();  if(key === ADMIN_PASSPHRASE){
+  const key = document.getElementById("admin-key").value.trim();
+  try{
+    const data = await apiGet("guests", { pass: key });
+    if(data.error){ alert("That passphrase isn't right."); return; }
     document.getElementById("admin-login").classList.add("hidden");
     document.getElementById("admin-dashboard").classList.remove("hidden");
-    await loadAdminDashboard(key);
-  }else{
-    alert("That passphrase isn't right.");
+    await loadAdminDashboard(key, data);
+  }catch(e){
+    alert("Could not reach the guest list. Please try again.");
   }
 });
 
-async function loadAdminDashboard(pass){
+async function loadAdminDashboard(pass, data){
   const cfg = await getConfig();
   const toggle = document.getElementById("rsvp-open-toggle");
   toggle.checked = !!cfg.rsvpOpen;
@@ -572,8 +716,7 @@ async function loadAdminDashboard(pass){
     renderRsvpState();
   };
 
-  const data = await apiGet("guests", { pass });
-  const guests = data.guests || [];
+  const guests = (data && data.guests) || [];
   const yes = guests.filter(g => g.status === "yes").length;
   const no = guests.filter(g => g.status === "no").length;
   const pending = guests.filter(g => g.status === "pending").length;
@@ -581,7 +724,7 @@ async function loadAdminDashboard(pass){
   document.getElementById("admin-tally").innerHTML = `
     <div><b>${yes}</b>attending</div>
     <div><b>${no}</b>can't make it</div>
-    <div><b>${pending}</b>checked in, no answer yet</div>
+    <div><b>${pending}</b>no answer yet</div>
   `;
 
   const listEl = document.getElementById("admin-guest-list");
@@ -589,8 +732,10 @@ async function loadAdminDashboard(pass){
     listEl.innerHTML = `<p class="helper">No one has checked in yet.</p>`;
   }else{
     listEl.innerHTML = guests
-      .sort((a,b) => a.name.localeCompare(b.name))
-      .map(g => `<div class="guest-row"><span>${g.name}</span><span>${g.status}</span></div>`)
+      .sort((a,b) => String(a.name).localeCompare(String(b.name)))
+      .map(g => `<div class="guest-row"><span><b>${esc(g.name)}</b> — ${esc(g.status)}</span>` +
+        (g.status === "yes" ? `<small>Allergies: ${esc(g.allergies || "-")} | Song: ${esc(g.song || "-")}</small>` : "") +
+        `</div>`)
       .join("");
   }
 }
