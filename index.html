@@ -693,7 +693,7 @@ async function submit(status, allergies, song){
 // Dress code image: try other file types in case the file was saved differently
 (function(){
   const img = document.getElementById("dress-img");
-  const tries = ["Images/dress-code.jfif","Images/dress-code.jpeg","Images/dress-code.png","Images/dress-code.webp","Images/dress-code.JPG","Images/dress-code.PNG","Images/dress-code.jpg.jpg","Images/dress-code.jpg.png"];
+  const tries = ["Images/dress-code.jpg.jfif","Images/dress-code.jfif","Images/dress-code.jpeg","Images/dress-code.png","Images/dress-code.webp","Images/dress-code.JPG","Images/dress-code.PNG","Images/dress-code.jpg.jpg","Images/dress-code.jpg.png"];
   let i = 0;
   img.onerror = () => { if(i < tries.length){ img.src = tries[i++]; } else { img.onerror = null; img.style.display = "none"; } };
   if(img.complete && img.naturalWidth === 0){ img.onerror(); }
