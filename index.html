@@ -461,17 +461,6 @@
   </div>
 
   <div class="card">
-    <h2>Counting down</h2>
-    <div class="countdown" id="countdown">
-      <div><div class="num" id="cd-days">–</div><div class="unit">days</div></div>
-      <div><div class="num" id="cd-hours">–</div><div class="unit">hours</div></div>
-      <div><div class="num" id="cd-mins">–</div><div class="unit">mins</div></div>
-    </div>
-    <p class="more-details">Formal invitation to follow</p>
-    <p class="more-details-sub">Keep an eye on this link for updates and further details</p>
-  </div>
-
-  <div class="card">
     <h2>Gifts</h2>
     <p>Your presence at our wedding is the greatest gift of all. However, if you wish to honour us with a gift, a monetary contribution towards our home together would be sincerely appreciated.</p>
     <p class="lead" style="margin-top:16px">Banking details</p>
@@ -489,6 +478,15 @@
     </div>
 
     <div id="rsvp-result" class="hidden"></div>
+  </div>
+
+  <div class="card">
+    <h2>Counting down</h2>
+    <div class="countdown" id="countdown">
+      <div><div class="num" id="cd-days">–</div><div class="unit">days</div></div>
+      <div><div class="num" id="cd-hours">–</div><div class="unit">hours</div></div>
+      <div><div class="num" id="cd-mins">–</div><div class="unit">mins</div></div>
+    </div>
   </div>
 
   <div class="footer-photo-wrap">
@@ -695,7 +693,7 @@ async function submit(status, allergies, song){
 // Dress code image: try other file types in case the file was saved differently
 (function(){
   const img = document.getElementById("dress-img");
-  const tries = ["Images/dress-code.jpeg","Images/dress-code.png","Images/dress-code.webp","Images/dress-code.JPG","Images/dress-code.PNG","Images/dress-code.jpg.jpg","Images/dress-code.jpg.png"];
+  const tries = ["Images/dress-code.jfif","Images/dress-code.jpeg","Images/dress-code.png","Images/dress-code.webp","Images/dress-code.JPG","Images/dress-code.PNG","Images/dress-code.jpg.jpg","Images/dress-code.jpg.png"];
   let i = 0;
   img.onerror = () => { if(i < tries.length){ img.src = tries[i++]; } else { img.onerror = null; img.style.display = "none"; } };
   if(img.complete && img.naturalWidth === 0){ img.onerror(); }
